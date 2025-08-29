@@ -1,0 +1,45 @@
+.custom-input {
+  position: relative;
+  $root: &;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+
+  &__field {
+    border: 1px solid transparent;
+    background-color: rgba($color-jaguar, .05);
+    border-radius: 200px;
+    font-size: 17px;
+    line-height: 1.5;
+    padding: 15px 20px;
+    width: 100%;
+    outline: none;
+    transition: $transition-300;
+
+    &::placeholder {
+      color: rgba($color-jaguar, 0.3);
+    }
+
+    &:hover,
+    &:focus-visible {
+      background-color: rgba($color-jaguar, .08);
+    }
+  }
+
+  .custom-input__error {
+    color: $color-orange-red;
+    display: none;
+    font-size: 15px;
+    line-height: 10px;
+    margin: 5px 0 0 0;
+  }
+
+  &--error .custom-input__field {
+    border-color: $color-orange-red;
+  }
+
+  &--error .custom-input__error {
+    display: block;
+  }
+}
